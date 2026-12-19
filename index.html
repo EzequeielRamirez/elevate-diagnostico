@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu diagnóstico gratis | Elevate</title>
+<meta name="description" content="Respondé unas preguntas simples y recibí un diagnóstico para tu negocio. Sin compromiso.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#0a0b0d;--ac:#c6f432;--ink:#0a0b0d;--tx:#f5f7f2;--mu:#9aa0a6;
+  --s1:#ffffff0d;--s2:#ffffff14;--ln:#ffffff26;--err:#ff8d7a;--glow:#c6f43240;
+  --fd:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--fd);line-height:1.5;min-height:100vh;min-height:100dvh;
+  background-image:radial-gradient(60% 38% at 80% 4%,#c6f43226,#c6f43200 70%),radial-gradient(70% 40% at 0% 80%,#c6f4321a,#c6f43200 70%);
+  background-repeat:no-repeat}
+#app{max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+header.top{position:sticky;top:0;z-index:5;padding:14px 0 10px;background:linear-gradient(180deg,var(--bg) 70%,#0a0b0d00)}
+.brand{display:flex;align-items:center;justify-content:space-between;font-weight:700;letter-spacing:.02em}
+.brand b{color:var(--ac)}
+.brand small{color:var(--mu);font-weight:500;font-size:.78rem}
+.bar{height:6px;border-radius:99px;background:var(--s2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .35s ease}
+.who{display:flex;gap:10px;align-items:center;margin:18px 0 6px;color:var(--mu);font-size:.85rem}
+.who span{width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--ink);display:grid;place-items:center;font-weight:800}
+main{flex:1;padding-top:6px;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.08;letter-spacing:-.02em;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--ac)}
+h2{font-size:clamp(1.4rem,6vw,1.75rem);line-height:1.15;letter-spacing:-.01em;margin:6px 0 8px}
+h3{font-size:1rem;margin:22px 0 8px}
+p.lead{color:#d5d9d2;margin-bottom:16px}
+p.mu,.mu{color:var(--mu);font-size:.88rem}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:16px;margin:12px 0}
+.card.hl{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset,0 10px 40px var(--glow)}
+.chips{display:flex;flex-direction:column;gap:9px;margin:8px 0 4px}
+.chips.row{flex-direction:row;flex-wrap:wrap}
+.chip{appearance:none;text-align:left;font:inherit;color:var(--tx);background:var(--s1);border:1.5px solid var(--ln);border-radius:14px;padding:13px 14px;cursor:pointer;min-height:48px;display:flex;gap:10px;align-items:flex-start;transition:.15s}
+.chip small{display:block;color:var(--mu);font-size:.8rem;margin-top:1px}
+.chip:hover{border-color:#ffffff59}
+.chip .dot{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--mu);margin-top:1px;display:grid;place-items:center;font-size:.8rem;color:transparent}
+.chip.single .dot{border-radius:50%}
+.chip.on{border-color:var(--ac);background:#c6f4321a}
+.chip.on .dot{background:var(--ac);border-color:var(--ac);color:var(--ink);font-weight:800}
+.chips.row .chip{padding:10px 14px;min-height:44px}
+label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:.92rem}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;color:var(--tx);background:var(--s1);border:1.5px solid var(--ln);border-radius:14px;padding:14px;min-height:50px;outline:none}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.88rem;color:#d5d9d2}
+.chk input{width:22px;height:22px;accent-color:var(--ac);flex:none;margin-top:1px}
+.btn{appearance:none;border:0;font:inherit;font-weight:700;cursor:pointer;border-radius:14px;padding:16px 18px;min-height:54px;width:100%;display:block;text-align:center;text-decoration:none;transition:.15s}
+.btn.pri{background:var(--ac);color:var(--ink);font-size:1.05rem;box-shadow:0 8px 30px var(--glow)}
+.btn.pri:active{transform:scale(.99)}
+.btn.sec{background:var(--s2);color:var(--tx);border:1.5px solid var(--ln);margin-top:10px}
+.btn.lnk{background:none;color:var(--mu);font-weight:500;font-size:.88rem;min-height:44px;margin-top:4px}
+.btn[disabled]{opacity:.5;cursor:default}
+.nav{margin-top:22px}
+.err{color:var(--err);font-size:.88rem;margin-top:10px;min-height:1.2em}
+.trust{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--mu);font-size:.8rem;margin-top:14px}
+.trust span:before{content:"✓ ";color:var(--ac)}
+.pill{display:inline-block;background:#c6f4321f;color:var(--ac);border:1px solid #c6f43259;border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.03em}
+.steps{counter-reset:s;list-style:none;margin:8px 0}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:12px 0}
+.steps li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--ink);display:grid;place-items:center;font-weight:800}
+ul.ck{list-style:none;margin:8px 0}
+ul.ck li{padding-left:26px;position:relative;margin:8px 0}
+ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--ac);font-weight:800}
+.quote{border-left:3px solid var(--ac);padding:4px 0 4px 12px;margin:10px 0;color:#e9ece5;font-style:italic}
+.price{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.price small{font-size:.9rem;color:var(--mu);font-weight:500}
+.plans2{display:grid;gap:9px;margin-top:10px}
+.test{background:#5c1d16;color:#ffd7d0;font-size:.8rem;padding:8px 12px;border-radius:10px;margin:8px 0}
+.legal{color:var(--mu);font-size:.75rem;margin-top:26px}
+#toast{margin-top:12px;font-size:.88rem;white-space:pre-wrap}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  body *{visibility:hidden}
+  #diag,#diag *{visibility:visible}
+  #diag{position:absolute;left:0;top:0;width:100%;color:#000}
+  #diag .card{border:1px solid #999;background:#fff;box-shadow:none}
+  #diag .mu,#diag .price small{color:#444}
+  .btn,.no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span>Elevate<b>.</b></span><small id="stepTxt"></small></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </header>
+  <main id="stage"></main>
+  <p class="legal" id="legal">Tus datos se usan solo para armar tu diagnóstico y contactarte por este servicio. Podés pedir verlos, corregirlos o borrarlos (Ley 18.331).</p>
+</div>
+
+<script>
+/* ============ CONFIGURACIÓN (completar antes de publicar) ============ */
+const CONFIG={
+  agencia:"Elevate",
+  whatsapp:"59897931391",          // Ej: "59899123456" (sin +, sin espacios). Vacío = el botón de WhatsApp no aparece.
+  endpoint:"",          // URL de Google Apps Script / Make / Zapier / n8n que reciba el JSON del lead.
+  minMeses:6,           // Permanencia mínima que se muestra en el resultado.
+  agenteIAListo:false,  // Poné true SOLO cuando el agente IA 24 h exista y esté probado.
+  casos:{}              // Opcional: prueba social REAL por problema. Ej: {pocos:"Texto real y verificable"}. Vacío = no se muestra.
+};
+const PLANES={
+  esencial:{n:"Esencial",p:2500,tag:"Para arrancar con lo básico bien hecho",inc:[
+    "Página web propia adaptada al celular","Botón directo a tu WhatsApp","Hosting y mantenimiento","1 cambio por mes","Sin costo de armado"]},
+  crecimiento:{n:"Crecimiento",p:4200,tag:"Para que te encuentren y confíen más",inc:[
+    "Todo lo del plan Esencial","SEO local básico","Botón de reseñas de Google, para todos tus clientes por igual","Hasta 3 cambios por mes"]},
+  pro:{n:"Pro",p:6500,tag:"Para no quedar solo con el día a día",inc:[
+    "Todo lo del plan Crecimiento","Agente con IA que responde las 24 horas","Cambios con prioridad"]},
+  impulso:{n:"Impulso",p:6500,tag:"Para empezar a sumar anuncios con acompañamiento",inc:[
+    "Todo lo del plan Crecimiento","Armado de tus primeras campañas de anuncios (la inversión en anuncios se paga aparte)","Informe mensual de consultas y qué ajustar"]},
+  escala:{n:"Escala",p:12000,tag:"Para negocios con equipo que quieren sumar anuncios",inc:[
+    "Todo lo del plan Crecimiento","Armado y gestión de tus campañas de anuncios (la inversión en anuncios se paga aparte)","Informe mensual de consultas y qué ajustar","Reunión mensual de seguimiento"]},
+  empresa:{n:"Empresa",p:25000,tag:"Para empresas que quieren crecer con acompañamiento",inc:[
+    "Todo lo del plan Escala","Campañas de anuncios con más volumen","Un responsable de tu cuenta","Reunión de seguimiento cada 15 días"]},
+  empresaplus:{n:"Empresa Plus",p:60000,tag:"Un equipo dedicado a tu crecimiento",inc:[
+    "Todo lo del plan Empresa","Estrategia de contenido y campañas por etapas","Pruebas y mejoras continuas de tus anuncios","Informe semanal de consultas y ajustes"]},
+  corporativo:{n:"Corporativo",p:120000,tag:"Servicio integral a medida de tu empresa",inc:[
+    "Todo lo del plan Empresa Plus","Alcance definido con vos, con objetivos por trimestre","Campañas de anuncios de alto volumen","Reunión de seguimiento semanal"]},
+  corporativoplus:{n:"Corporativo Plus",p:250000,tag:"Un equipo a cargo de todo tu crecimiento digital",inc:[
+    "Todo lo del plan Corporativo","Estrategia integral de captación en varios canales","Equipo asignado a tu cuenta","Informe y reunión de resultados cada semana"]},
+  grandescuentas:{n:"Grandes Cuentas",p:500000,tag:"Servicio integral para empresas con operación grande",inc:[
+    "Todo lo del plan Corporativo Plus","Planificación anual con objetivos trimestrales","Campañas de anuncios de muy alto volumen","Un responsable senior de tu cuenta"]},
+  grandescuentasplus:{n:"Grandes Cuentas Plus",p:1000000,tag:"Acompañamiento a medida para operaciones de gran escala",inc:[
+    "Todo lo del plan Grandes Cuentas","Alcance y condiciones definidos a medida con tu equipo","Coordinación con tus áreas comerciales y de marketing","Reuniones y reportes a la medida de tu empresa"]}
+};
+/* ===================================================================== */
+
+const Q=new URLSearchParams(location.search);
+const TEST=Q.get("test")==="1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("es-UY");
+const S={i:0,d:{rubro:"",ubic:"",antig:"",equipo:"",fact:"",obj:[],objMain:"",prob:[],probMain:"",conseq:"",freq:"",hace:"",decisor:"",plazo:"",invprev:"",canal:[],obj90:"",presu:"",nombre:Q.get("n")||"",negocio:Q.get("b")||"",link:"",sinlink:false,email:"",wa:"",via:"",ads:"",consent:false}};
+let ERR="";
+
+/* ---------- datos ---------- */
+const RUBROS=["Gastronomía","Salud y estética","Belleza y barbería","Hospedaje y turismo","Comercio o tienda","Servicios profesionales","Oficios y construcción","Otro rubro"];
+const UBIC=["Maldonado o Punta del Este","Otro lugar de Uruguay","Otro país"];
+const ANTIG=["Recién empiezo (menos de 6 meses)","Entre 6 meses y 1 año","Entre 1 y 3 años","Más de 3 años"];
+const EQUIPO=["Solo yo","2 a 3 personas","4 a 10 personas","Más de 10 personas"];
+const FACT=["Prefiero no decirlo","Menos de $100.000 por mes","$100.000 a $300.000 por mes","$300.000 a $800.000 por mes","$800.000 a $2.000.000 por mes","$2.000.000 a $6.000.000 por mes","$6.000.000 a $15.000.000 por mes","Más de $15.000.000 por mes"];
+const OBJ=[
+ {id:"clientes",t:"Conseguir más clientes",h:"Que más gente nueva me conozca y me escriba"},
+ {id:"web",t:"Tener mi propia página web",h:"Que figure mi negocio con todo lo importante"},
+ {id:"google",t:"Que me encuentren cuando buscan en Google",h:"Aparecer cuando alguien busca lo que hago"},
+ {id:"escriban",t:"Que me escriban y reserven más fácil",h:"WhatsApp, turnos o pedidos sin vueltas"},
+ {id:"online",t:"Vender por internet",h:"Que la gente pueda comprarme sin venir al local"},
+ {id:"redes",t:"Que mis redes me traigan ventas",h:"Que quien me sigue termine siendo cliente"},
+ {id:"confianza",t:"Mostrar mi trabajo y dar más confianza",h:"Fotos, precios y opiniones en un solo lugar"},
+ {id:"anuncios",t:"Hacer publicidad paga",h:"Aparecer en Instagram o Google pagando"},
+ {id:"orienten",t:"No sé por dónde empezar",h:"Quiero que me orienten"}
+];
+const PROB=[
+ {id:"pocos",t:"No me llegan suficientes clientes"},
+ {id:"nocompran",t:"Me escriben, pero no compran"},
+ {id:"boca",t:"Dependo solo del boca a boca"},
+ {id:"anuncios",t:"Invierto en anuncios y no veo retorno"},
+ {id:"redes",t:"Mis redes no me generan ventas"},
+ {id:"tiempo",t:"No tengo tiempo para ocuparme del marketing"},
+ {id:"competencia",t:"Siento que la competencia me está pasando"},
+ {id:"estrategia",t:"No sé qué estrategia usar"}
+];
+const CONSEQ=["Perder clientes frente a la competencia","Seguir trabajando de más sin crecer","Sentir que el negocio se estanca","No poder invertir en lo que quiero para mi negocio"];
+const FREQ=["Todos los días","Varias veces por semana","De vez en cuando","Casi nunca"];
+const HACE=["Hace menos de 1 mes","Entre 1 y 6 meses","Hace más de 6 meses"];
+const DECISOR=["Decido yo","Decidimos entre varios","Influyo, pero decide otra persona","Estoy averiguando para otra persona"];
+const PLAZO=["En menos de 30 días","En 1 a 3 meses","Más adelante","Solo estoy mirando"];
+const INVPREV=["Sí, de forma regular","Sí, alguna vez","No, nunca invertí"];
+const VIA=["WhatsApp","Email"];
+const CANAL=["Boca a boca","Instagram o Facebook","WhatsApp","Google o Maps","Anuncios pagos","Otro"];
+const OBJ90=["Recibir más consultas","Que me conozcan más en mi zona","Mostrar mejor lo que ya hago","Vender más por internet","Todavía no lo tengo claro"];
+/* Rangos de inversión: se muestran según la facturación que el cliente dijo (negocio chico → empresa grande). */
+const TH=[0,2500,4200,6500,12000,25000,60000,120000,250000,500000,1000000];
+const fm=n=>"$"+n.toLocaleString("es-UY");
+function budgetOpts(){
+  const fi=FACT.indexOf(S.d.fact);
+  /* La facturación define la escala: cada tamaño de negocio ve rangos (y planes) acordes. La última opción siempre es abierta: sin techo. */
+  const lo=fi<=0?0:[0,0,1,2,3,4,5,7][fi];
+  const hi=fi<=0?5:Math.min(lo+3,10);
+  const o=[];
+  if(lo>=1) o.push({id:"lt"+lo,t:"Menos de "+fm(TH[lo])+" por mes",mn:TH[lo-1],mx:TH[lo]-1});
+  for(let k=lo;k<=hi;k++){
+    const open=k===hi,t=k===0?"Menos de "+fm(TH[1])+" por mes":open?fm(TH[k])+" por mes o más":"Entre "+fm(TH[k])+" y "+fm(TH[k+1]-1)+" por mes";
+    o.push({id:"b"+k,t,mn:TH[k],mx:open?null:TH[k+1]-1});
+  }
+  o.push({id:"nd",t:"Todavía no lo definí",mn:null,mx:null});
+  return o;
+}
+const presuOpt=()=>budgetOpts().find(x=>x.id===S.d.presu)||null;
+const presuMin=()=>{const o=presuOpt();return o?o.mn:null;};
+const propuestaAMedida=()=>["empresa","empresaplus","corporativo","corporativoplus","grandescuentas","grandescuentasplus"].includes(recomendar());
+
+/* Presupuesto de ANUNCIOS (aparte de la agencia): referencia = 2% a 5% de la facturación mensual estimada.
+   Si no dijo su facturación, se estima por el tamaño del equipo. Es una referencia, no una promesa de resultados. */
+const REVMID=[0,50000,200000,550000,1400000,4000000,10000000,20000000];
+const r500=n=>Math.max(1500,Math.round(n/500)*500);
+function revTier(){const fi=FACT.indexOf(S.d.fact);if(fi>0)return fi;const e=EQUIPO.indexOf(S.d.equipo);return [1,2,3,4][e]||2;}
+function adsRange(){const m=REVMID[revTier()];return [r500(m*0.02),r500(m*0.05)];}
+function adsOpts(){const [a,b]=adsRange();return [
+  {id:"no",t:"Por ahora no quiero hacer anuncios",mn:0,mx:0},
+  {id:"lt",t:"Menos de "+fm(a)+" por mes",mn:0,mx:a-1},
+  {id:"rec",t:"Entre "+fm(a)+" y "+fm(b)+" por mes",h:"Referencia según el tamaño de tu negocio",mn:a,mx:b},
+  {id:"gt",t:"Más de "+fm(b)+" por mes",mn:b,mx:null},
+  {id:"ayuda",t:"No sé, quiero que me orienten",mn:a,mx:b,ref:true}];}
+const adsOpt=()=>adsOpts().find(x=>x.id===S.d.ads)||null;
+const rango=(mn,mx)=>mx===null?"desde "+fm(mn)+" por mes":mn===mx?fm(mn)+" por mes":"entre "+fm(mn)+" y "+fm(mx)+" por mes";
+/* Resumen: agencia + anuncios = total mensual aproximado */
+function totales(){
+  const ag=presuOpt(),ad=adsOpt();if(!ad)return null;
+  let aMin,aMax,agTxt;
+  if(ag&&ag.mn!==null){aMin=ag.mn;aMax=ag.mx;agTxt=ag.t;}
+  else{const p=PLANES[recomendar()];aMin=p.p;aMax=p.desde?null:p.p;agTxt=(p.desde?"desde ":"")+fm(p.p)+" por mes (plan "+p.n+", como referencia)";}
+  const mn=aMin+ad.mn,mx=(aMax===null||ad.mx===null)?null:aMax+ad.mx;
+  return {agTxt,adTxt:ad.id==="no"?"$0 por ahora":ad.t,adRef:!!ad.ref,total:rango(mn,mx),mn,mx};
+}
+function resumenHTML(){
+  const t=totales();if(!t)return "";
+  return `<div class="card hl"><b>Tu inversión mensual, en limpio</b>
+    <p style="margin-top:8px"><span class="mu">Agencia (Elevate):</span><br>${esc(t.agTxt)}</p>
+    <p style="margin-top:8px"><span class="mu">Anuncios (se pagan a Instagram o Google):</span><br>${esc(t.adTxt)}${t.adRef?" · referencia para tu tamaño":""}</p>
+    <p class="price" style="margin-top:10px;font-size:1.35rem">Total aproximado: ${esc(t.total)}</p>
+    <p class="mu" style="margin-top:6px">Son dos pagos distintos: uno a la agencia y otro a la plataforma donde se muestran tus anuncios. El total es solo para que veas el panorama completo.</p></div>`;
+}
+
+/* Matriz de diagnóstico (copy final) */
+const DX={
+ pocos:{tit:"Tu negocio es bueno, pero no lo está encontrando quien lo necesita",por:"Cuando alguien busca lo que hacés, ve primero a otros. No tenés un lugar propio que te muestre completo.",sol:"Una página propia conectada a tu WhatsApp, tu Instagram y Google, para que quien te busque te encuentre y te escriba.",plan:"crecimiento"},
+ nocompran:{tit:"Te escriben, pero se enfrían antes de decidir",por:"Si no tienen a mano precios, fotos y respuestas claras, la gente duda o compara con otro.",sol:"Una página que contesta lo de siempre (qué hacés, cuánto sale, dónde estás) antes de que te escriban. Llegan más decididos.",plan:"crecimiento"},
+ boca:{tit:"Hoy crecés a la velocidad de tu círculo",por:"El boca a boca funciona, pero se corta cuando no hay un lugar a donde mandar a quien te recomienda.",sol:"Un link propio para que cada recomendación termine en tu página, con tus servicios, tu ubicación y el botón de WhatsApp.",plan:"esencial"},
+ anuncios:{tit:"Estás pagando por visitas que no tienen a dónde llegar",por:"Los anuncios llevan a un perfil o a un chat suelto. Sin una página clara, buena parte de esa gente se pierde.",sol:"Primero una página que convierta visitas en consultas. Con eso, la publicidad deja de ser un gasto a ciegas.",plan:"crecimiento"},
+ redes:{tit:"Tus redes muestran, pero no cierran",por:"En redes la gente mira y se va. Falta un paso claro para pasar de seguidor a cliente.",sol:"Una página que junta todo en un solo link: servicios, precios, ubicación y un botón para escribirte.",plan:"esencial"},
+ tiempo:{tit:"Hacés todo vos, y el marketing siempre queda último",por:"Cuando el día no alcanza, lo que no urge se posterga. Y el marketing nunca parece urgente.",sol:"Nos encargamos de armar y mantener tu página. Vos nos pasás fotos y datos y nosotros hacemos los cambios.",plan:"crecimiento"},
+ competencia:{tit:"Otros se están quedando con consultas que podrían ser tuyas",por:"El negocio que se muestra mejor parece más confiable, aunque trabaje igual o peor que vos.",sol:"Una página prolija y propia, con tu trabajo y las opiniones de tus clientes a la vista, para competir de igual a igual.",plan:"crecimiento"},
+ estrategia:{tit:"No te falta ganas: te falta un primer paso claro",por:"Hay tantas opciones (redes, anuncios, web) que sin orden se prueba de todo y no se mide nada.",sol:"Arrancamos por lo que más pesa: un lugar propio donde todo converge. Con eso medimos y recién ahí sumamos.",plan:"esencial"}
+};
+const OBJTXT={
+ clientes:"Más gente te encuentra y te escribe: tu página trabaja las 24 horas como vitrina.",
+ web:"Tu propia página, armada por nosotros. No tenés que saber de tecnología.",
+ google:"Dejamos tu página y tu ficha de Google conectadas. No prometemos posiciones.",
+ escriban:"Botón de WhatsApp en cada sección y datos claros para que te escriban decididos.",
+ online:"Tu página muestra lo que vendés y lleva el pedido a WhatsApp. Una tienda con pagos se evalúa con vos antes de empezar.",
+ redes:"Un único link para tu bio: de seguidor a consulta en un paso.",
+ confianza:"Tu trabajo, tus fotos y las opiniones de tus clientes, en un solo lugar.",
+ anuncios:"La publicidad paga se define aparte: la inversión en anuncios no está incluida en los planes. Con la página lista, tus anuncios tienen a dónde llevar.",
+ orienten:"Te ordenamos el camino: arrancamos por lo que más pesa y medimos antes de sumar."
+};
+const lab=(arr,id)=>(arr.find(x=>x.id===id)||{}).t||"";
+
+/* ---------- scoring (0–100) ---------- */
+function score(){
+  const d=S.d,b={};
+  const mn=presuMin(), intl=d.ubic===UBIC[2];
+  b.presupuesto = mn===null?10 : mn>=TH[1]?30 : 0;
+  if(intl && mn!==null && mn>=TH[1] && mn<TH[2]) b.presupuesto=15;
+  const f={0:25,1:18,2:10,3:3}[FREQ.indexOf(d.freq)]??0;
+  const h={0:4,1:2,2:0}[HACE.indexOf(d.hace)]??0; // si lleva tiempo intentando, suma al “urgente o frecuente”
+  b.problema=Math.min(25,f+h*1);
+  b.plazo={0:20,1:10,2:3,3:0}[PLAZO.indexOf(d.plazo)]??0;
+  b.decisor={0:15,1:10,2:6,3:2}[DECISOR.indexOf(d.decisor)]??0;
+  const a={0:2,1:4,2:6,3:6}[ANTIG.indexOf(d.antig)]??0, e={0:2,1:4,2:4,3:4}[EQUIPO.indexOf(d.equipo)]??0;
+  b.tamano=Math.min(10,a+e);
+  const total=b.presupuesto+b.problema+b.plazo+b.decisor+b.tamano;
+  const cat=total>=80?"A":total>=50?"B":"C";
+  return {total,cat,b};
+}
+function recomendar(){
+  const d=S.d,mn=presuMin(),fi=FACT.indexOf(d.fact),grande=fi===4||d.equipo===EQUIPO[3];
+  /* El plan sale de lo que el cliente dijo que quiere pagar a la agencia (el piso de su rango). */
+  if(mn!==null) return planForMn(mn);
+  /* "Todavía no lo definí": se recomienda según el tamaño del negocio. */
+  if(fi>=7) return "corporativo";
+  if(fi===6) return "empresaplus";
+  if(fi===5) return "empresa";
+  if(grande) return "escala";
+  let p=(DX[d.probMain]||{}).plan||"esencial";
+  if(mn!==null && mn<TH[2]) p="esencial";
+  else if(mn!==null && mn>=TH[2] && p==="esencial" && d.obj.length>=3) p="crecimiento";
+  if(CONFIG.agenteIAListo && mn!==null && mn>=TH[3] && p==="crecimiento" && (d.equipo!==EQUIPO[0] || d.probMain==="tiempo")) p="pro";
+  return p;
+}
+function planForMn(mn){
+  if(mn>=1000000) return "grandescuentasplus";
+  if(mn>=500000) return "grandescuentas";
+  if(mn>=250000) return "corporativoplus";
+  if(mn>=120000) return "corporativo";
+  if(mn>=60000) return "empresaplus";
+  if(mn>=25000) return "empresa";
+  if(mn>=12000) return "escala";
+  if(mn>=6500) return CONFIG.agenteIAListo?"pro":"impulso";
+  if(mn>=4200) return "crecimiento";
+  return "esencial";
+}
+/* Plan alternativo: el de la opción vecina dentro de la escala que ve este cliente (nunca uno de otra escala). */
+function otroPlan(pk){
+  const opts=budgetOpts().filter(o=>o.mn!==null),i=opts.findIndex(o=>o.id===S.d.presu);
+  if(i>=0){
+    for(const n of [opts[i-1],opts[i+1]]){if(n){const a=planForMn(n.mn);if(a!==pk)return a;}}
+  }
+  return ({esencial:"crecimiento",crecimiento:"esencial",pro:"crecimiento",impulso:"crecimiento",escala:"impulso",empresa:"escala",empresaplus:"empresa",corporativo:"empresaplus",corporativoplus:"corporativo",grandescuentas:"corporativoplus",grandescuentasplus:"grandescuentas"})[pk]||"crecimiento";
+}
+const precioPlan=P=>money(P.p);
+/* Oferta personalizada según el monto del plan:
+   - $12.000 o más → 30% menos los primeros 3 meses, después precio normal.
+   - hasta $6.500  → plan de arranque con una landing page incluida; a los 3 meses se revisa y se decide si se mantiene o se mejora. */
+function ofertaPlan(pk){
+  const P=PLANES[pk],normal=P.p,alto=normal>=12000;
+  const o=presuOpt(),abierto=!!(o&&o.mx===null&&o.mn>=12000&&planForMn(o.mn)===pk);
+  return {pk,P,normal,alto,bajo:!alto,abierto,precio3:alto?Math.round(normal*0.7/100)*100:normal};
+}
+const sumaRango=(a,b)=>a===null?null:b===null?null:a+b;
+function resumenOfertaHTML(of){
+  const ad=adsOpt();if(!ad)return "";
+  const adTxt=ad.id==="no"?"$0 por ahora":ad.t.replace(" por mes","");
+  const linea=(precio)=>{const mn=precio+ad.mn,mx=ad.mx===null?null:precio+ad.mx;return rango(mn,mx);};
+  return `<div class="card"><b>Tu inversión mensual, en limpio</b>
+    <p style="margin-top:8px"><span class="mu">${of.alto?"Agencia, primeros 3 meses (30% menos):":"Agencia (Elevate):"}</span><br>${fm(of.precio3)} por mes</p>
+    <p style="margin-top:8px"><span class="mu">Anuncios (se pagan a Instagram o Google):</span><br>${esc(adTxt)}${ad.ref?" · referencia para tu tamaño":""}</p>
+    <p class="price" style="margin-top:10px;font-size:1.3rem">Total ${of.alto?"los primeros 3 meses":"mensual"}: ${esc(linea(of.precio3))}</p>
+    ${of.alto?`<p class="mu" style="margin-top:6px">Desde el mes 4, con la agencia a precio normal (${fm(of.normal)}): ${esc(linea(of.normal))}.</p>`:""}
+    <p class="mu" style="margin-top:6px">Son dos pagos distintos: uno a la agencia y otro a la plataforma donde se muestran tus anuncios. El total es solo para que veas el panorama completo.</p></div>`;
+}
+function ofertaCardHTML(of){
+  const bonus=of.alto
+    ?`<p class="price" style="margin-top:6px">${fm(of.precio3)}<small> por mes, los primeros 3 meses</small></p>
+      <p class="mu"><b>30% menos</b> sobre el precio normal de ${fm(of.normal)}. Desde el mes 4, si te gusta cómo trabajamos, seguimos con el precio normal.</p>
+      ${of.abierto?`<p class="mu">Como tu inversión puede ser mayor a este valor, tomamos este precio como punto de partida: el alcance y el valor final los definimos con vos, sin compromiso.</p>`:""}`
+    :`<p class="price" style="margin-top:6px">${fm(of.normal)}<small> por mes</small></p>
+      <div class="card" style="margin:10px 0"><b>Incluimos una landing page, sin costo</b><p class="mu" style="margin-top:4px">Una página pensada para que quien llegue a tus anuncios o a tu link te escriba. La armamos nosotros.</p></div>
+      <p class="mu">Arrancamos con este plan los primeros 3 meses. Cuando veamos que empiezan los resultados que esperamos, decidimos juntos si lo mantenemos o pasamos a un plan mejor para potenciarlos.</p>`;
+  return bonus;
+}
+
+/* ---------- helpers de UI ---------- */
+function chips(key,arr,multi,max){
+  const isObj=typeof arr[0]==="object";
+  return `<div class="chips">`+arr.map(o=>{
+    const id=isObj?o.id:o, txt=isObj?o.t:o, hint=isObj&&o.h?`<small>${esc(o.h)}</small>`:"";
+    const on=multi?S.d[key].includes(id):S.d[key]===id;
+    return `<button type="button" class="chip ${multi?"":"single"} ${on?"on":""}" data-k="${key}" data-v="${esc(id)}" data-m="${multi?1:0}" data-max="${max||0}" aria-pressed="${on}"><span class="dot">✓</span><span>${esc(txt)}${hint}</span></button>`;
+  }).join("")+`</div>`;
+}
+function mainPick(listKey,mainKey,arr,question){
+  const sel=S.d[listKey];
+  if(sel.length===0) return "";
+  if(sel.length===1){ S.d[mainKey]=sel[0]; return ""; }
+  if(!sel.includes(S.d[mainKey])) S.d[mainKey]="";
+  const items=arr.filter(o=>sel.includes(o.id));
+  return `<h3>${esc(question)}</h3>${chips(mainKey,items,false)}`;
+}
+function nav(label,back=true){
+  return `<div class="nav"><div class="err" id="err" role="alert">${esc(ERR)}</div><button class="btn pri" data-go="next">${label}</button>${back?`<button class="btn lnk" data-go="back">← Volver</button>`:""}</div>`;
+}
+const N=()=>esc(S.d.nombre.split(" ")[0]||"");
+const BZ=()=>esc(S.d.negocio||"tu negocio");
+
+/* ---------- pantallas ---------- */
+const STEPS=[
+/* 0 · Hero */
+{html:()=>`
+  <span class="pill">DIAGNÓSTICO GRATIS</span>
+  <h1>Descubrí qué te está frenando para <em>conseguir más clientes</em></h1>
+  <p class="lead">Respondé unas preguntas simples, en unos 3 minutos. Al final te mostramos qué le pasa a tu negocio y cómo se resuelve.</p>
+  <button class="btn pri" data-go="next">Quiero mi diagnóstico gratis</button>
+  <div class="trust"><span>Sin compromiso</span><span>Sin llamadas sorpresa</span><span>Tus datos están seguros</span></div>
+  <p class="mu" style="margin-top:16px">El diagnóstico no tiene costo. Si después querés avanzar, el servicio es una suscripción mensual con permanencia mínima de ${CONFIG.minMeses} meses; te lo explicamos antes de que decidas nada.</p>
+  ${TEST?`<div class="test">MODO PRUEBA: no se envía ningún dato.</div>`:""}`,
+  ok:()=>""},
+/* 1 · Datos */
+{title:"Primero, lo básico",html:()=>`
+  <div class="who"><span>E</span>Ezequiel, de Elevate</div>
+  <h2>Para empezar, ¿cómo te llamamos?</h2>
+  <p class="lead">Así te hablamos por tu nombre y miramos tu negocio con ojos de cliente.</p>
+  <label class="f" for="nombre">Tu nombre</label><input id="nombre" data-f="nombre" type="text" autocomplete="given-name" value="${esc(S.d.nombre)}" placeholder="Ej: Laura">
+  <label class="f" for="negocio">Nombre de tu negocio</label><input id="negocio" data-f="negocio" type="text" autocomplete="organization" value="${esc(S.d.negocio)}" placeholder="Ej: Peluquería Laura">
+  <label class="f" for="link">Tu web o Instagram</label><input id="link" data-f="link" type="text" inputmode="url" autocapitalize="none" value="${esc(S.d.link)}" placeholder="@tuinstagram o www.tuweb.com" ${S.d.sinlink?"disabled":""}>
+  <label class="chk"><input type="checkbox" data-c="sinlink" ${S.d.sinlink?"checked":""}> Todavía no tengo web ni Instagram</label>
+  ${nav("Continuar",false)}`,
+  ok:()=>{const d=S.d;if(!d.nombre.trim())return"Contanos tu nombre.";if(!d.negocio.trim())return"Contanos el nombre de tu negocio.";if(!d.sinlink&&!d.link.trim())return"Pasanos tu web o Instagram, o marcá que todavía no tenés.";return""}},
+/* 2 · Contexto */
+{title:"Tu negocio",html:()=>`
+  <h2>${N()}, contanos un poco de ${BZ()}</h2>
+  <p class="lead">Son 4 toques. Nos ayuda a no recomendarte cosas que no te sirven.</p>
+  <h3>¿Qué tipo de negocio es?</h3>${chips("rubro",RUBROS,false)}
+  <h3>¿Dónde está?</h3>${chips("ubic",UBIC,false)}
+  <h3>¿Hace cuánto funciona?</h3>${chips("antig",ANTIG,false)}
+  <h3>¿Cuántas personas trabajan?</h3>${chips("equipo",EQUIPO,false)}
+  <h3>Facturación aproximada <span class="mu">(opcional)</span></h3>
+  <p class="mu">Sirve para mostrarte, más adelante, rangos de inversión acordes al tamaño de tu negocio.</p>${chips("fact",FACT,false)}
+  ${S.d.ubic===UBIC[2]?`<p class="mu" style="margin-top:12px">Hoy trabajamos principalmente en Uruguay. Si estás en otro país igual podemos hablar: te confirmamos las condiciones por WhatsApp.</p>`:""}
+  ${nav("Continuar")}`,
+  ok:()=>{const d=S.d;if(!d.rubro)return"Elegí el tipo de negocio.";if(!d.ubic)return"Elegí dónde está.";if(!d.antig)return"Elegí hace cuánto funciona.";if(!d.equipo)return"Elegí cuántas personas trabajan.";return""}},
+/* 3 · Objetivos */
+{title:"Lo que querés",html:()=>`
+  <h2>¿Qué te gustaría lograr, ${N()}?</h2>
+  <p class="lead">Elegí todo lo que quieras. Sin tecnicismos: con tus palabras.</p>
+  ${chips("obj",OBJ,true)}
+  ${mainPick("obj","objMain",OBJ,"¿Y cuál es el más importante hoy?")}
+  ${nav("Continuar")}`,
+  ok:()=>{if(!S.d.obj.length)return"Elegí al menos una opción.";if(!S.d.objMain)return"Elegí cuál es el más importante hoy.";return""}},
+/* 4 · Problemas */
+{title:"Lo que te frena",html:()=>`
+  <h2>¿Qué es lo que hoy te frena?</h2>
+  <p class="lead">Marcá todo lo que te pase. Nadie está solo en esto: es lo que más escuchamos.</p>
+  ${chips("prob",PROB,true)}
+  ${mainPick("prob","probMain",PROB,"¿Cuál te pesa más?")}
+  ${nav("Continuar")}`,
+  ok:()=>{if(!S.d.prob.length)return"Elegí al menos una opción.";if(!S.d.probMain)return"Elegí cuál te pesa más.";return""}},
+/* 5 · Consecuencia y urgencia */
+{title:"Qué pasa si sigue igual",html:()=>`
+  <h2>${N()}, pensemos en los próximos meses</h2>
+  <p class="lead">Dos preguntas rápidas para entender qué tan importante es esto para vos.</p>
+  <h3>Si dentro de 6 meses todo sigue igual, ¿qué sería lo más difícil?</h3>${chips("conseq",CONSEQ,false)}
+  <h3>¿Cuánto te afecta hoy?</h3>${chips("freq",FREQ,false)}
+  <h3>¿Hace cuánto querés resolverlo?</h3>${chips("hace",HACE,false)}
+  ${nav("Ver mi diagnóstico")}`,
+  ok:()=>{const d=S.d;if(!d.conseq)return"Elegí qué sería lo más difícil.";if(!d.freq)return"Contanos cuánto te afecta hoy.";if(!d.hace)return"Contanos hace cuánto querés resolverlo.";return""}},
+/* 6 · Diagnóstico */
+{title:"Tu diagnóstico",html:()=>{const x=DX[S.d.probMain];const c=CONFIG.casos[S.d.probMain];return`
+  <span class="pill">TU PROBLEMA PRINCIPAL</span>
+  <h2 style="margin-top:12px">${esc(lab(PROB,S.d.probMain))}</h2>
+  <div class="card hl"><h2 style="font-size:1.3rem">${esc(x.tit)}</h2></div>
+  <h3>Por qué te pasa</h3><p>${esc(x.por)}</p>
+  <h3>Lo que vos nos dijiste</h3><p class="quote">“${esc(S.d.conseq)}”</p>
+  ${S.d.prob.length>1?`<p class="mu">Además marcaste: ${esc(S.d.prob.filter(p=>p!==S.d.probMain).map(p=>lab(PROB,p).toLowerCase()).join("; "))}. Todo eso suele tener el mismo origen.</p>`:""}
+  ${c?`<h3>Un caso real</h3><p>${esc(c)}</p>`:""}
+  ${nav("Ver cómo se resuelve")}`},
+  ok:()=>""},
+/* 7 · Solución */
+{title:"La solución",html:()=>{const x=DX[S.d.probMain];return`
+  <h2>Así lo resolveríamos, ${N()}</h2>
+  <p class="lead">${esc(x.sol)}</p>
+  <h3>Cómo trabajamos</h3>
+  <ol class="steps"><li><div><b>Nos pasás tus datos.</b><br><span class="mu">Fotos, precios y horarios. Nada técnico.</span></div></li>
+  <li><div><b>Armamos tu página.</b><br><span class="mu">La conectamos a donde ya te escriben: WhatsApp, Instagram y Google.</span></div></li>
+  <li><div><b>La mantenemos con vos.</b><br><span class="mu">Hacemos los cambios y revisamos juntos qué consultas llegan.</span></div></li></ol>
+  <h3>Para lo que vos querés lograr</h3>
+  <ul class="ck">${S.d.obj.map(o=>`<li>${esc(OBJTXT[o])}</li>`).join("")}</ul>
+  <div class="card"><b>Qué esperar a 90 días</b><p class="mu" style="margin-top:6px">Tu página activa y enlazada en tu WhatsApp, Instagram y Google, y un repaso mensual de cuántas consultas llegan y qué ajustar. No prometemos ventas, posiciones en Google ni cantidad de reseñas.</p></div>
+  ${nav("Seguir")}`},
+  ok:()=>""},
+/* 8 · Calificación */
+{title:"Para recomendarte bien",html:()=>`
+  <h2>Cuatro preguntas más, ${N()}</h2>
+  <p class="lead">Con esto te recomendamos el camino que realmente te conviene.</p>
+  <h3>¿Quién decide?</h3>${chips("decisor",DECISOR,false)}
+  <h3>¿Cuándo te gustaría empezar?</h3>${chips("plazo",PLAZO,false)}
+  <h3>¿Invertiste antes en publicidad o marketing?</h3>${chips("invprev",INVPREV,false)}
+  <h3>¿Por dónde te llegan hoy los clientes? <span class="mu">(elegí todos)</span></h3>${chips("canal",CANAL,true)}
+  <h3>¿Qué querés ver dentro de 90 días?</h3>${chips("obj90",OBJ90,false)}
+  ${nav("Continuar")}`,
+  ok:()=>{const d=S.d;if(!d.decisor)return"Contanos quién decide.";if(!d.plazo)return"Contanos cuándo te gustaría empezar.";if(!d.invprev)return"Contanos si invertiste antes.";if(!d.canal.length)return"Elegí por dónde te llegan los clientes.";if(!d.obj90)return"Elegí qué querés ver a 90 días.";return""}},
+/* 9 · Presupuesto */
+{title:"Inversión",html:()=>{
+  const opts=budgetOpts();if(!opts.some(x=>x.id===S.d.presu))S.d.presu="";
+  return `
+  <span class="pill">PRIMERA INVERSIÓN: LA AGENCIA</span>
+  <h2 style="margin-top:12px">¿Cuánto te sentirías cómodo pagando por mes a una agencia que se ocupe de todo?</h2>
+  <p class="lead">Esto es solo el servicio de Elevate: armar, mantener y mejorar tu presencia. Los anuncios son otra cosa y los vemos en la próxima pantalla.</p>
+  ${chips("presu",opts,false)}
+  <p class="mu" style="margin-top:12px">Pesos uruguayos por mes. Los rangos están pensados para el tamaño de tu negocio. Es solo una referencia: no te compromete a nada.</p>
+  ${nav("Continuar")}`},
+  ok:()=>S.d.presu?"":"Elegí una opción."},
+/* 10 · Anuncios (presupuesto aparte) */
+{title:"Anuncios",html:()=>{const [a,b]=adsRange();return `
+  <span class="pill">SEGUNDA INVERSIÓN: LOS ANUNCIOS</span>
+  <h2 style="margin-top:12px">${N()}, ahora la publicidad: es un presupuesto distinto</h2>
+  <p class="lead">Lo que se paga por mostrar tus anuncios en Instagram o Google va directo a ellos. No es parte de lo que le pagás a la agencia: son dos cosas separadas.</p>
+  <div class="card"><b>Una referencia para ${BZ()}</b><p class="mu" style="margin-top:6px">Para un negocio de tu tamaño suele tener sentido destinar entre ${fm(a)} y ${fm(b)} por mes a anuncios. Es una referencia (alrededor del 2% al 5% de lo que factura), no una promesa de resultados.</p></div>
+  <h3>¿Cuánto pensás destinar a anuncios por mes?</h3>
+  ${chips("ads",adsOpts(),false)}
+  ${resumenHTML()}
+  ${nav("Continuar")}`},
+  ok:()=>S.d.ads?"":"Elegí una opción."},
+/* 10 · Contacto */
+{title:"Último paso",html:()=>`
+  <h2>${N()}, ¿dónde te mandamos el diagnóstico?</h2>
+  <p class="lead">Lo preparamos con tus respuestas y te lo explicamos. Sin llamadas sorpresa.</p>
+  <h3>¿Por dónde preferís que te lo enviemos?</h3>${chips("via",VIA,false)}
+  ${S.d.via?`
+  <label class="f" for="${S.d.via===VIA[0]?"wa":"email"}">${S.d.via===VIA[0]?"Tu WhatsApp":"Tu email"}</label>
+  ${S.d.via===VIA[0]
+    ?`<input id="wa" data-f="wa" type="tel" autocomplete="tel" value="${esc(S.d.wa)}" placeholder="099 123 456">`
+    :`<input id="email" data-f="email" type="email" autocomplete="email" value="${esc(S.d.email)}" placeholder="tu@email.com">`}
+  <label class="f" for="${S.d.via===VIA[0]?"email":"wa"}">${S.d.via===VIA[0]?"Tu email":"Tu WhatsApp"} <span class="mu">(opcional)</span></label>
+  ${S.d.via===VIA[0]
+    ?`<input id="email" data-f="email" type="email" autocomplete="email" value="${esc(S.d.email)}" placeholder="tu@email.com">`
+    :`<input id="wa" data-f="wa" type="tel" autocomplete="tel" value="${esc(S.d.wa)}" placeholder="099 123 456">`}`:""}
+  <label class="chk"><input type="checkbox" data-c="consent" ${S.d.consent?"checked":""}> Autorizo a Elevate a usar estos datos para prepararme el diagnóstico y contactarme por este servicio (Ley 18.331). Puedo pedir verlos, corregirlos o borrarlos.</label>
+  <div class="trust"><span>Sin compromiso</span><span>Sin llamadas sorpresa</span><span>Tus datos están seguros</span></div>
+  ${nav("Ver mi diagnóstico completo")}`,
+  ok:()=>{const d=S.d;
+    const okMail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim()),okWa=d.wa.replace(/\D/g,"").length>=8;
+    if(!d.via)return"Elegí por dónde preferís recibirlo.";
+    if(d.via===VIA[0]&&!okWa)return"Revisá el WhatsApp.";
+    if(d.via===VIA[1]&&!okMail)return"Revisá el email.";
+    if(d.email.trim()&&!okMail)return"Revisá el email.";
+    if(d.wa.trim()&&!okWa)return"Revisá el WhatsApp.";
+    if(!d.consent)return"Para continuar necesitamos tu autorización.";return""}},
+/* 11 · Resultado */
+{html:()=>resultado(),ok:()=>""}
+];
+
+/* ---------- resultado ---------- */
+let LEAD=null,SENT="";
+function resultado(){
+  const d=S.d,sc=score(),pk=recomendar(),P=PLANES[pk],of=ofertaPlan(pk),x=DX[d.probMain],o=PLANES[otroPlan(pk)],of2=ofertaPlan(otroPlan(pk));
+  const btn=f=>`${fm(f.precio3)}/mes${f.alto?" los primeros 3 meses":""}`;
+  const conf = CONFIG.endpoint||CONFIG.whatsapp;
+  const via=d.via==="Email"?"email":"WhatsApp";
+  const resp = sc.cat==="A"?`Te respondemos hoy por ${via}.`:sc.cat==="B"?`Te respondemos en 1 o 2 días hábiles por ${via}.`:`Te respondemos por ${via} con un primer paso simple para arrancar de a poco.`;
+  const incl=P.inc.map(i=>i.includes("Agente")&&!CONFIG.agenteIAListo?i+" (disponible en breve)":i);
+  return `<div id="diag">
+  <span class="pill">TU DIAGNÓSTICO</span>
+  <h2 style="margin-top:12px">${N()}, esto es lo que vemos en ${BZ()}</h2>
+  <div class="card"><div class="mu">Problema principal</div><b>${esc(lab(PROB,d.probMain))}</b>
+    <p style="margin-top:8px">${esc(x.tit)}. ${esc(x.por)}</p></div>
+  <div class="card"><div class="mu">Lo que quedás pudiendo lograr</div><ul class="ck">${d.obj.map(k=>`<li>${esc(lab(OBJ,k))}</li>`).join("")}</ul></div>
+  ${resumenOfertaHTML(of)}
+  <div class="card hl"><div class="mu">Tu propuesta personalizada</div>
+    <div class="price">Plan ${esc(P.n)}</div>
+    ${ofertaCardHTML(of)}
+    <p class="mu">${esc(P.tag)}</p>
+    <ul class="ck">${incl.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+    <p class="mu">Mínimo ${CONFIG.minMeses} meses pagos, después cancelás avisando con 30 días. Sin costo de armado. Si cancelás, la página deja de estar activa.</p></div>
+  <div class="card"><b>A 90 días</b><p class="mu" style="margin-top:6px">Tu página activa y enlazada donde ya te escriben, y un repaso mensual de cuántas consultas llegan y qué ajustar. No prometemos ventas, posiciones ni cantidad de reseñas.</p></div>
+  ${propuestaAMedida()?`<p class="mu">En los planes para empresas el alcance final lo definimos con vos, sin compromiso, antes de empezar.</p>`:""}
+  <p class="mu">Importante: lo que se paga en anuncios va directo a Instagram o Google. No es parte del precio de la agencia y no garantiza resultados.</p>
+  <h3 class="no-print">¿Con qué plan te queda mejor arrancar?</h3>
+  <div class="plans2 no-print">
+    <button class="btn pri" data-plan="${pk}">Arrancar con ${esc(P.n)} · ${btn(of)}</button>
+    <button class="btn sec" data-plan="${otroPlan(pk)}">Prefiero ${esc(o.n)} · ${btn(of2)}</button>
+  </div>
+  <div class="nav no-print">
+    <button class="btn sec" data-act="pdf" style="margin-top:14px">Descargar mi diagnóstico (PDF)</button>
+    <p id="toast" class="mu"></p>
+    <p class="mu">${esc(resp)}</p>
+  </div></div>`;
+}
+
+/* ---------- lead / envío ---------- */
+function buildLead(extra){
+  const d=S.d,sc=score(),pk=recomendar();
+  const clean=v=>Array.isArray(v)?v.join(" | "):v;
+  return Object.assign({
+    fecha:new Date().toISOString(),
+    origen:Q.get("src")||document.referrer||"directo",
+    utm_source:Q.get("utm_source")||"",utm_medium:Q.get("utm_medium")||"",utm_campaign:Q.get("utm_campaign")||"",
+    nombre:d.nombre.trim(),negocio:d.negocio.trim(),web_instagram:d.sinlink?"(no tiene)":d.link.trim(),
+    canal_preferido:d.via,email:d.email.trim(),whatsapp:d.wa.replace(/\D/g,""),consentimiento:"sí",
+    rubro:d.rubro,ubicacion:d.ubic,antiguedad:d.antig,equipo:d.equipo,facturacion:d.fact||"(no dijo)",
+    objetivos:d.obj.map(k=>lab(OBJ,k)).join(" | "),objetivo_principal:lab(OBJ,d.objMain),
+    problemas:d.prob.map(k=>lab(PROB,k)).join(" | "),problema_principal:lab(PROB,d.probMain),
+    consecuencia:d.conseq,frecuencia:d.freq,hace_cuanto:d.hace,
+    decisor:d.decisor,plazo:d.plazo,invirtio_antes:d.invprev,canales_actuales:clean(d.canal),objetivo_90d:d.obj90,presupuesto:(presuOpt()||{}).t||"",presupuesto_minimo:presuMin()===null?"(no definido)":presuMin(),propuesta_a_medida:propuestaAMedida()?"sí":"no",
+    anuncios_eleccion:(adsOpt()||{}).t||"",anuncios_referencia:adsRange().join("-"),total_mensual_aprox:(totales()||{}).total||"",
+    score_total:sc.total,categoria:sc.cat,score_presupuesto:sc.b.presupuesto,score_problema:sc.b.problema,score_plazo:sc.b.plazo,score_decisor:sc.b.decisor,score_tamano:sc.b.tamano,
+    plan_recomendado:PLANES[pk].n,plan_precio_normal:PLANES[pk].p,plan_precio_oferta:ofertaPlan(pk).precio3,oferta:ofertaPlan(pk).alto?"30% menos los primeros 3 meses":"landing page incluida + revisión a los 3 meses",plan_elegido:"",accion:"completó el funnel",ficha_ref:Q.get("b")||""
+  },extra||{});
+}
+async function enviar(extra){
+  const lead=buildLead(extra);LEAD=lead;
+  try{const k="elevate_leads";const a=JSON.parse(localStorage.getItem(k)||"[]");a.push(lead);localStorage.setItem(k,JSON.stringify(a));}catch(e){}
+  if(TEST){console.log("[TEST] lead",lead);return true;}
+  if(!CONFIG.endpoint){console.warn("CONFIG.endpoint vacío: el lead no se envió a ningún lado.");return false;}
+  try{await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead)});return true;}
+  catch(e){console.error(e);return false;}
+}
+/* Mensaje de WhatsApp armado con todo lo que el cliente eligió. */
+function waMsg(plan){
+  const d=S.d,pk=plan||recomendar(),P=PLANES[pk],of=ofertaPlan(pk),ad=adsOpt(),ag=presuOpt();
+  const total=pr=>{if(!ad)return "";return rango(pr+ad.mn,ad.mx===null?null:pr+ad.mx);};
+  const accion=`quiero arrancar con el plan ${P.n}`;
+  const L=[`Hola, soy ${d.nombre.trim()} de ${d.negocio.trim()}. Completé el diagnóstico de Elevate y ${accion}.`,"","Lo que elegí:"];
+  if(ag) L.push(`• Agencia: ${ag.t}`);
+  if(ad) L.push(`• Anuncios (aparte, se pagan a Instagram o Google): ${ad.id==="no"?"por ahora no quiero hacer anuncios":ad.t}`);
+  L.push(`• Plan ${P.n}: ${of.alto?`${fm(of.precio3)}/mes los primeros 3 meses (30% menos), después ${fm(of.normal)}/mes`:`${fm(of.normal)}/mes, con landing page incluida`}`);
+  if(ad) L.push(`• Total aproximado: ${total(of.precio3)}${of.alto?" los primeros 3 meses":""}`);
+  L.push("",`Mi objetivo principal: ${lab(OBJ,d.objMain)}.`,`Lo que más me frena: ${lab(PROB,d.probMain)}.`,`Prefiero que me respondan por ${d.via==="Email"?"email ("+d.email.trim()+")":"WhatsApp"}.`);
+  return L.join("\n");
+}
+function waLink(plan){
+  return "https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(waMsg(plan));
+}
+function say(m){const t=$("#toast");if(t)t.textContent=m;}
+
+/* ---------- motor ---------- */
+function paint(){
+  const st=STEPS[S.i];
+  $("#stage").innerHTML=st.html();
+  const total=11,n=Math.min(Math.max(S.i,0),total);
+  $("#barFill").style.width=(S.i===0?0:S.i>=12?100:n/total*100)+"%";
+  $("#stepTxt").textContent=S.i===0?"":S.i>=12?"Listo":`Paso ${n} de ${total}`;
+  $("#legal").style.display=S.i===12?"none":"";
+  window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
+}
+async function go(dir){
+  if(dir==="back"){ERR="";S.i=Math.max(0,S.i-1);paint();return;}
+  const e=STEPS[S.i].ok();
+  if(e){ERR=e;const el=$("#err");if(el)el.textContent=e;return;}
+  ERR="";
+  if(S.i===11){
+    const b=$("[data-go=next]");if(b){b.disabled=true;b.textContent="Preparando tu diagnóstico…";}
+    await enviar({accion:"completó el funnel"});
+  }
+  S.i++;paint();
+}
+document.addEventListener("click",async ev=>{
+  const t=ev.target.closest("button");if(!t)return;
+  if(t.dataset.go){go(t.dataset.go);return;}
+  if(t.classList.contains("chip")){
+    const k=t.dataset.k,v=t.dataset.v,m=t.dataset.m==="1";
+    if(m){const a=S.d[k];const i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);}
+    else S.d[k]=(k==="fact"&&S.d[k]===v)?"":v;
+    ERR="";const y=window.scrollY;paint();window.scrollTo(0,y);return;
+  }
+  if(t.dataset.plan){
+    const pk=t.dataset.plan;t.disabled=true;
+    const ok=await enviar({accion:"eligió plan",plan_elegido:PLANES[pk].n});
+    if(CONFIG.whatsapp){location.href=waLink(pk);}
+    else if(TEST){say("[PRUEBA: esto se enviaría por WhatsApp]\n\n"+waMsg(pk));}
+    else say(ok?"¡Listo! Recibimos tu elección. Te escribimos por WhatsApp.":"Todavía no pudimos registrar tu elección. Escribinos y lo resolvemos.");
+    t.disabled=false;return;
+  }
+  if(t.dataset.act==="pdf"){window.print();return;}
+});
+document.addEventListener("input",ev=>{
+  const f=ev.target.dataset.f;if(f){S.d[f]=ev.target.value;}
+});
+document.addEventListener("change",ev=>{
+  const c=ev.target.dataset.c;if(!c)return;
+  S.d[c]=ev.target.checked;
+  if(c==="sinlink"){const l=$("#link");if(l){l.disabled=ev.target.checked;if(ev.target.checked){l.value="";S.d.link="";}}}
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Enter"&&ev.target.tagName==="INPUT"&&ev.target.type!=="checkbox"){ev.preventDefault();go("next");}
+});
+paint();
+</script>
+</body>
+</html>
