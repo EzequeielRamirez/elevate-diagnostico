@@ -107,16 +107,10 @@ const CONFIG={
   casos:{}              // Opcional: prueba social REAL por problema. Ej: {pocos:"Texto real y verificable"}. Vacío = no se muestra.
 };
 const PLANES={
-  esencial:{n:"Esencial",p:2500,tag:"Para arrancar con lo básico bien hecho",inc:[
-    "Página web propia adaptada al celular","Botón directo a tu WhatsApp","Hosting y mantenimiento","1 cambio por mes","Sin costo de armado"]},
-  crecimiento:{n:"Crecimiento",p:4200,tag:"Para que te encuentren y confíen más",inc:[
-    "Todo lo del plan Esencial","SEO local básico","Botón de reseñas de Google, para todos tus clientes por igual","Hasta 3 cambios por mes"]},
-  pro:{n:"Pro",p:6500,tag:"Para no quedar solo con el día a día",inc:[
-    "Todo lo del plan Crecimiento","Agente con IA que responde las 24 horas","Cambios con prioridad"]},
-  impulso:{n:"Impulso",p:6500,tag:"Para empezar a sumar anuncios con acompañamiento",inc:[
-    "Todo lo del plan Crecimiento","Armado de tus primeras campañas de anuncios (la inversión en anuncios se paga aparte)","Informe mensual de consultas y qué ajustar"]},
+  impulso:{n:"Impulso",p:6000,tag:"Para empezar a sumar clientes con acompañamiento",inc:[
+    "Armado y gestión de tus campañas de anuncios (la inversión en anuncios se paga aparte)","Botón directo a tu WhatsApp para que te escriban","Informe mensual de consultas y qué ajustar","Hosting y mantenimiento de tu landing page","Sin costo de armado"]},
   escala:{n:"Escala",p:12000,tag:"Para negocios con equipo que quieren sumar anuncios",inc:[
-    "Todo lo del plan Crecimiento","Armado y gestión de tus campañas de anuncios (la inversión en anuncios se paga aparte)","Informe mensual de consultas y qué ajustar","Reunión mensual de seguimiento"]},
+    "Todo lo del plan Impulso","Armado y gestión de tus campañas de anuncios (la inversión en anuncios se paga aparte)","Informe mensual de consultas y qué ajustar","Reunión mensual de seguimiento"]},
   empresa:{n:"Empresa",p:25000,tag:"Para empresas que quieren crecer con acompañamiento",inc:[
     "Todo lo del plan Escala","Campañas de anuncios con más volumen","Un responsable de tu cuenta","Reunión de seguimiento cada 15 días"]},
   empresaplus:{n:"Empresa Plus",p:60000,tag:"Un equipo dedicado a tu crecimiento",inc:[
@@ -137,7 +131,7 @@ const TEST=Q.get("test")==="1";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("es-UY");
-const S={i:0,d:{rubro:"",ubic:"",antig:"",equipo:"",fact:"",obj:[],objMain:"",prob:[],probMain:"",conseq:"",freq:"",hace:"",decisor:"",plazo:"",invprev:"",canal:[],obj90:"",presu:"",nombre:Q.get("n")||"",negocio:Q.get("b")||"",link:"",sinlink:false,email:"",wa:"",via:"",ads:"",consent:false}};
+const S={i:0,d:{rubro:"",ubic:"",antig:"",equipo:"",fact:"",obj:[],objMain:"",prob:[],probMain:"",conseq:"",freq:"",hace:"",decisor:"",plazo:"",invprev:"",canal:[],obj90:"",presu:"",nombre:Q.get("n")||"",negocio:Q.get("b")||"",link:"",sinlink:false,email:"",wa:"",via:"",ads:"",consent:false,minAcept:""},gate:""};
 let ERR="";
 
 /* ---------- datos ---------- */
@@ -177,13 +171,14 @@ const VIA=["WhatsApp","Email"];
 const CANAL=["Boca a boca","Instagram o Facebook","WhatsApp","Google o Maps","Anuncios pagos","Otro"];
 const OBJ90=["Recibir más consultas","Que me conozcan más en mi zona","Mostrar mejor lo que ya hago","Vender más por internet","Todavía no lo tengo claro"];
 /* Rangos de inversión: se muestran según la facturación que el cliente dijo (negocio chico → empresa grande). */
-const TH=[0,2500,4200,6500,12000,25000,60000,120000,250000,500000,1000000];
+const MIN_AG=6000, MIN_ADS=6000; // pisos: agencia $6.000/mes y anuncios $6.000/mes ($200 por día)
+const TH=[0,6000,12000,25000,60000,120000,250000,500000,1000000];
 const fm=n=>"$"+n.toLocaleString("es-UY");
 function budgetOpts(){
   const fi=FACT.indexOf(S.d.fact);
   /* La facturación define la escala: cada tamaño de negocio ve rangos (y planes) acordes. La última opción siempre es abierta: sin techo. */
-  const lo=fi<=0?0:[0,0,1,2,3,4,5,7][fi];
-  const hi=fi<=0?5:Math.min(lo+3,10);
+  const lo=[0,0,0,0,1,2,3,5][Math.max(fi,0)];
+  const hi=[3,2,2,3,4,5,6,8][Math.max(fi,0)];
   const o=[];
   if(lo>=1) o.push({id:"lt"+lo,t:"Menos de "+fm(TH[lo])+" por mes",mn:TH[lo-1],mx:TH[lo]-1});
   for(let k=lo;k<=hi;k++){
@@ -193,23 +188,27 @@ function budgetOpts(){
   o.push({id:"nd",t:"Todavía no lo definí",mn:null,mx:null});
   return o;
 }
-const presuOpt=()=>budgetOpts().find(x=>x.id===S.d.presu)||null;
+const AG6={id:"ag6",t:"$6.000 por mes",mn:MIN_AG,mx:MIN_AG}; // se elige solo desde la pantalla de mínimo
+const presuOpt=()=>budgetOpts().concat([AG6]).find(x=>x.id===S.d.presu)||null;
+const bajoMin=(o,min)=>!!(o&&o.mn!==null&&o.mx!==null&&o.mx<min);
 const presuMin=()=>{const o=presuOpt();return o?o.mn:null;};
 const propuestaAMedida=()=>["empresa","empresaplus","corporativo","corporativoplus","grandescuentas","grandescuentasplus"].includes(recomendar());
 
 /* Presupuesto de ANUNCIOS (aparte de la agencia): referencia = 2% a 5% de la facturación mensual estimada.
    Si no dijo su facturación, se estima por el tamaño del equipo. Es una referencia, no una promesa de resultados. */
 const REVMID=[0,50000,200000,550000,1400000,4000000,10000000,20000000];
-const r500=n=>Math.max(1500,Math.round(n/500)*500);
+const r500=n=>Math.round(n/500)*500;
 function revTier(){const fi=FACT.indexOf(S.d.fact);if(fi>0)return fi;const e=EQUIPO.indexOf(S.d.equipo);return [1,2,3,4][e]||2;}
-function adsRange(){const m=REVMID[revTier()];return [r500(m*0.02),r500(m*0.05)];}
-function adsOpts(){const [a,b]=adsRange();return [
+function adsRange(){const m=REVMID[revTier()];const a=Math.max(MIN_ADS,r500(m*0.02));return [a,Math.max(a+3000,r500(m*0.05))];}
+const ADS6={id:"min6",t:"$6.000 por mes",mn:MIN_ADS,mx:MIN_ADS}; // se elige solo desde la pantalla de mínimo
+function adsOpts(){const [a,b]=adsRange();const o=[
   {id:"no",t:"Por ahora no quiero hacer anuncios",mn:0,mx:0},
-  {id:"lt",t:"Menos de "+fm(a)+" por mes",mn:0,mx:a-1},
-  {id:"rec",t:"Entre "+fm(a)+" y "+fm(b)+" por mes",h:"Referencia según el tamaño de tu negocio",mn:a,mx:b},
+  {id:"lt",t:"Menos de "+fm(MIN_ADS)+" por mes",mn:0,mx:MIN_ADS-1}];
+  if(a>MIN_ADS)o.push({id:"low",t:"Entre "+fm(MIN_ADS)+" y "+fm(a-1)+" por mes",mn:MIN_ADS,mx:a-1});
+  o.push({id:"rec",t:"Entre "+fm(a)+" y "+fm(b)+" por mes",h:"Referencia según el tamaño de tu negocio",mn:a,mx:b},
   {id:"gt",t:"Más de "+fm(b)+" por mes",mn:b,mx:null},
-  {id:"ayuda",t:"No sé, quiero que me orienten",mn:a,mx:b,ref:true}];}
-const adsOpt=()=>adsOpts().find(x=>x.id===S.d.ads)||null;
+  {id:"ayuda",t:"No sé, quiero que me orienten",mn:a,mx:b,ref:true});return o;}
+const adsOpt=()=>adsOpts().concat([ADS6]).find(x=>x.id===S.d.ads)||null;
 const rango=(mn,mx)=>mx===null?"desde "+fm(mn)+" por mes":mn===mx?fm(mn)+" por mes":"entre "+fm(mn)+" y "+fm(mx)+" por mes";
 /* Resumen: agencia + anuncios = total mensual aproximado */
 function totales(){
@@ -231,14 +230,14 @@ function resumenHTML(){
 
 /* Matriz de diagnóstico (copy final) */
 const DX={
- pocos:{tit:"Tu negocio es bueno, pero no lo está encontrando quien lo necesita",por:"Cuando alguien busca lo que hacés, ve primero a otros. No tenés un lugar propio que te muestre completo.",sol:"Una página propia conectada a tu WhatsApp, tu Instagram y Google, para que quien te busque te encuentre y te escriba.",plan:"crecimiento"},
- nocompran:{tit:"Te escriben, pero se enfrían antes de decidir",por:"Si no tienen a mano precios, fotos y respuestas claras, la gente duda o compara con otro.",sol:"Una página que contesta lo de siempre (qué hacés, cuánto sale, dónde estás) antes de que te escriban. Llegan más decididos.",plan:"crecimiento"},
- boca:{tit:"Hoy crecés a la velocidad de tu círculo",por:"El boca a boca funciona, pero se corta cuando no hay un lugar a donde mandar a quien te recomienda.",sol:"Un link propio para que cada recomendación termine en tu página, con tus servicios, tu ubicación y el botón de WhatsApp.",plan:"esencial"},
- anuncios:{tit:"Estás pagando por visitas que no tienen a dónde llegar",por:"Los anuncios llevan a un perfil o a un chat suelto. Sin una página clara, buena parte de esa gente se pierde.",sol:"Primero una página que convierta visitas en consultas. Con eso, la publicidad deja de ser un gasto a ciegas.",plan:"crecimiento"},
- redes:{tit:"Tus redes muestran, pero no cierran",por:"En redes la gente mira y se va. Falta un paso claro para pasar de seguidor a cliente.",sol:"Una página que junta todo en un solo link: servicios, precios, ubicación y un botón para escribirte.",plan:"esencial"},
- tiempo:{tit:"Hacés todo vos, y el marketing siempre queda último",por:"Cuando el día no alcanza, lo que no urge se posterga. Y el marketing nunca parece urgente.",sol:"Nos encargamos de armar y mantener tu página. Vos nos pasás fotos y datos y nosotros hacemos los cambios.",plan:"crecimiento"},
- competencia:{tit:"Otros se están quedando con consultas que podrían ser tuyas",por:"El negocio que se muestra mejor parece más confiable, aunque trabaje igual o peor que vos.",sol:"Una página prolija y propia, con tu trabajo y las opiniones de tus clientes a la vista, para competir de igual a igual.",plan:"crecimiento"},
- estrategia:{tit:"No te falta ganas: te falta un primer paso claro",por:"Hay tantas opciones (redes, anuncios, web) que sin orden se prueba de todo y no se mide nada.",sol:"Arrancamos por lo que más pesa: un lugar propio donde todo converge. Con eso medimos y recién ahí sumamos.",plan:"esencial"}
+ pocos:{tit:"Tu negocio es bueno, pero no lo está encontrando quien lo necesita",por:"Cuando alguien busca lo que hacés, ve primero a otros. No tenés un lugar propio que te muestre completo.",sol:"Una página propia conectada a tu WhatsApp, tu Instagram y Google, para que quien te busque te encuentre y te escriba.",plan:"impulso"},
+ nocompran:{tit:"Te escriben, pero se enfrían antes de decidir",por:"Si no tienen a mano precios, fotos y respuestas claras, la gente duda o compara con otro.",sol:"Una página que contesta lo de siempre (qué hacés, cuánto sale, dónde estás) antes de que te escriban. Llegan más decididos.",plan:"impulso"},
+ boca:{tit:"Hoy crecés a la velocidad de tu círculo",por:"El boca a boca funciona, pero se corta cuando no hay un lugar a donde mandar a quien te recomienda.",sol:"Un link propio para que cada recomendación termine en tu página, con tus servicios, tu ubicación y el botón de WhatsApp.",plan:"impulso"},
+ anuncios:{tit:"Estás pagando por visitas que no tienen a dónde llegar",por:"Los anuncios llevan a un perfil o a un chat suelto. Sin una página clara, buena parte de esa gente se pierde.",sol:"Primero una página que convierta visitas en consultas. Con eso, la publicidad deja de ser un gasto a ciegas.",plan:"impulso"},
+ redes:{tit:"Tus redes muestran, pero no cierran",por:"En redes la gente mira y se va. Falta un paso claro para pasar de seguidor a cliente.",sol:"Una página que junta todo en un solo link: servicios, precios, ubicación y un botón para escribirte.",plan:"impulso"},
+ tiempo:{tit:"Hacés todo vos, y el marketing siempre queda último",por:"Cuando el día no alcanza, lo que no urge se posterga. Y el marketing nunca parece urgente.",sol:"Nos encargamos de armar y mantener tu página. Vos nos pasás fotos y datos y nosotros hacemos los cambios.",plan:"impulso"},
+ competencia:{tit:"Otros se están quedando con consultas que podrían ser tuyas",por:"El negocio que se muestra mejor parece más confiable, aunque trabaje igual o peor que vos.",sol:"Una página prolija y propia, con tu trabajo y las opiniones de tus clientes a la vista, para competir de igual a igual.",plan:"impulso"},
+ estrategia:{tit:"No te falta ganas: te falta un primer paso claro",por:"Hay tantas opciones (redes, anuncios, web) que sin orden se prueba de todo y no se mide nada.",sol:"Arrancamos por lo que más pesa: un lugar propio donde todo converge. Con eso medimos y recién ahí sumamos.",plan:"impulso"}
 };
 const OBJTXT={
  clientes:"Más gente te encuentra y te escribe: tu página trabaja las 24 horas como vitrina.",
@@ -279,11 +278,7 @@ function recomendar(){
   if(fi===6) return "empresaplus";
   if(fi===5) return "empresa";
   if(grande) return "escala";
-  let p=(DX[d.probMain]||{}).plan||"esencial";
-  if(mn!==null && mn<TH[2]) p="esencial";
-  else if(mn!==null && mn>=TH[2] && p==="esencial" && d.obj.length>=3) p="crecimiento";
-  if(CONFIG.agenteIAListo && mn!==null && mn>=TH[3] && p==="crecimiento" && (d.equipo!==EQUIPO[0] || d.probMain==="tiempo")) p="pro";
-  return p;
+  return "impulso";
 }
 function planForMn(mn){
   if(mn>=1000000) return "grandescuentasplus";
@@ -293,9 +288,7 @@ function planForMn(mn){
   if(mn>=60000) return "empresaplus";
   if(mn>=25000) return "empresa";
   if(mn>=12000) return "escala";
-  if(mn>=6500) return CONFIG.agenteIAListo?"pro":"impulso";
-  if(mn>=4200) return "crecimiento";
-  return "esencial";
+  return "impulso";
 }
 /* Plan alternativo: el de la opción vecina dentro de la escala que ve este cliente (nunca uno de otra escala). */
 function otroPlan(pk){
@@ -303,12 +296,12 @@ function otroPlan(pk){
   if(i>=0){
     for(const n of [opts[i-1],opts[i+1]]){if(n){const a=planForMn(n.mn);if(a!==pk)return a;}}
   }
-  return ({esencial:"crecimiento",crecimiento:"esencial",pro:"crecimiento",impulso:"crecimiento",escala:"impulso",empresa:"escala",empresaplus:"empresa",corporativo:"empresaplus",corporativoplus:"corporativo",grandescuentas:"corporativoplus",grandescuentasplus:"grandescuentas"})[pk]||"crecimiento";
+  return ({impulso:"escala",escala:"impulso",empresa:"escala",empresaplus:"empresa",corporativo:"empresaplus",corporativoplus:"corporativo",grandescuentas:"corporativoplus",grandescuentasplus:"grandescuentas"})[pk]||"impulso";
 }
 const precioPlan=P=>money(P.p);
 /* Oferta personalizada según el monto del plan:
    - $12.000 o más → 30% menos los primeros 3 meses, después precio normal.
-   - hasta $6.500  → plan de arranque con una landing page incluida; a los 3 meses se revisa y se decide si se mantiene o se mejora. */
+   - menos de $12.000 → plan de arranque con una landing page incluida; a los 3 meses se revisa y se decide si se mantiene o se mejora. */
 function ofertaPlan(pk){
   const P=PLANES[pk],normal=P.p,alto=normal>=12000;
   const o=presuOpt(),abierto=!!(o&&o.mx===null&&o.mn>=12000&&planForMn(o.mn)===pk);
@@ -458,7 +451,7 @@ const STEPS=[
   ok:()=>{const d=S.d;if(!d.decisor)return"Contanos quién decide.";if(!d.plazo)return"Contanos cuándo te gustaría empezar.";if(!d.invprev)return"Contanos si invertiste antes.";if(!d.canal.length)return"Elegí por dónde te llegan los clientes.";if(!d.obj90)return"Elegí qué querés ver a 90 días.";return""}},
 /* 9 · Presupuesto */
 {title:"Inversión",html:()=>{
-  const opts=budgetOpts();if(!opts.some(x=>x.id===S.d.presu))S.d.presu="";
+  const opts=budgetOpts();if(!opts.some(x=>x.id===S.d.presu)&&S.d.presu!=="ag6")S.d.presu="";
   return `
   <span class="pill">PRIMERA INVERSIÓN: LA AGENCIA</span>
   <h2 style="margin-top:12px">¿Cuánto te sentirías cómodo pagando por mes a una agencia que se ocupe de todo?</h2>
@@ -558,7 +551,7 @@ function buildLead(extra){
     objetivos:d.obj.map(k=>lab(OBJ,k)).join(" | "),objetivo_principal:lab(OBJ,d.objMain),
     problemas:d.prob.map(k=>lab(PROB,k)).join(" | "),problema_principal:lab(PROB,d.probMain),
     consecuencia:d.conseq,frecuencia:d.freq,hace_cuanto:d.hace,
-    decisor:d.decisor,plazo:d.plazo,invirtio_antes:d.invprev,canales_actuales:clean(d.canal),objetivo_90d:d.obj90,presupuesto:(presuOpt()||{}).t||"",presupuesto_minimo:presuMin()===null?"(no definido)":presuMin(),propuesta_a_medida:propuestaAMedida()?"sí":"no",
+    decisor:d.decisor,plazo:d.plazo,invirtio_antes:d.invprev,canales_actuales:clean(d.canal),objetivo_90d:d.obj90,presupuesto:(presuOpt()||{}).t||"",minimo_aceptado:d.minAcept,presupuesto_minimo:presuMin()===null?"(no definido)":presuMin(),propuesta_a_medida:propuestaAMedida()?"sí":"no",
     anuncios_eleccion:(adsOpt()||{}).t||"",anuncios_referencia:adsRange().join("-"),total_mensual_aprox:(totales()||{}).total||"",
     score_total:sc.total,categoria:sc.cat,score_presupuesto:sc.b.presupuesto,score_problema:sc.b.problema,score_plazo:sc.b.plazo,score_decisor:sc.b.decisor,score_tamano:sc.b.tamano,
     plan_recomendado:PLANES[pk].n,plan_precio_normal:PLANES[pk].p,plan_precio_oferta:ofertaPlan(pk).precio3,oferta:ofertaPlan(pk).alto?"30% menos los primeros 3 meses":"landing page incluida + revisión a los 3 meses",plan_elegido:"",accion:"completó el funnel",ficha_ref:Q.get("b")||""
@@ -588,12 +581,26 @@ function waMsg(plan){
 function waLink(plan){
   return "https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(waMsg(plan));
 }
+/* Pantalla de mínimo: si elige menos de $6.000 (agencia o anuncios) no avanza; puede aceptar el mínimo o cambiar su respuesta. */
+function gateHTML(){
+  const ads=S.gate==="ads";
+  return `<span class="pill">SOLO PARA NEGOCIOS COMPROMETIDOS</span>
+  <h2 style="margin-top:12px">${N()}, gracias por tu sinceridad</h2>
+  <p class="lead">Lamentamos informarte que, con esa inversión, hoy no calificás para trabajar con Elevate.</p>
+  <div class="card hl"><b>${ads?"Solo evaluamos propuestas con una inversión en anuncios de al menos $200 por día":"Nuestros planes arrancan en $6.000 por mes"}</b>
+  <p style="margin-top:8px">${ads
+    ?"Eso son <b>$6.000 por mes</b>. Con un presupuesto menor, una campaña difícilmente llega a suficientes personas como para medir qué funciona, y preferimos no hacerte gastar en algo que no podemos hacer bien."
+    :"Cada plan incluye el armado y la gestión de tus campañas, con seguimiento mensual. Por eso solo podemos evaluar propuestas desde <b>$6.000 por mes</b> para la agencia."}</p>
+  <p class="mu" style="margin-top:8px">Trabajamos con un número limitado de negocios para dedicarle a cada uno el tiempo que necesita.</p></div>
+  <div class="nav"><button class="btn pri" data-gate="ok">Estoy dispuesto: quiero continuar con ${ads?"$6.000 en anuncios":"$6.000 por mes"}</button>
+  <button class="btn lnk" data-gate="back">Cambiar mi respuesta</button></div>`;
+}
 function say(m){const t=$("#toast");if(t)t.textContent=m;}
 
 /* ---------- motor ---------- */
 function paint(){
   const st=STEPS[S.i];
-  $("#stage").innerHTML=st.html();
+  $("#stage").innerHTML=S.gate?gateHTML():st.html();
   const total=11,n=Math.min(Math.max(S.i,0),total);
   $("#barFill").style.width=(S.i===0?0:S.i>=12?100:n/total*100)+"%";
   $("#stepTxt").textContent=S.i===0?"":S.i>=12?"Listo":`Paso ${n} de ${total}`;
@@ -601,10 +608,12 @@ function paint(){
   window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
 }
 async function go(dir){
-  if(dir==="back"){ERR="";S.i=Math.max(0,S.i-1);paint();return;}
+  if(dir==="back"){ERR="";S.gate="";S.i=Math.max(0,S.i-1);paint();return;}
   const e=STEPS[S.i].ok();
   if(e){ERR=e;const el=$("#err");if(el)el.textContent=e;return;}
   ERR="";
+  if(S.i===9&&bajoMin(presuOpt(),MIN_AG)){S.gate="ag";paint();return;}
+  if(S.i===10&&bajoMin(adsOpt(),MIN_ADS)){S.gate="ads";paint();return;}
   if(S.i===11){
     const b=$("[data-go=next]");if(b){b.disabled=true;b.textContent="Preparando tu diagnóstico…";}
     await enviar({accion:"completó el funnel"});
@@ -613,6 +622,12 @@ async function go(dir){
 }
 document.addEventListener("click",async ev=>{
   const t=ev.target.closest("button");if(!t)return;
+  if(t.dataset.gate){
+    const g=S.gate;S.gate="";
+    if(t.dataset.gate==="ok"){if(g==="ag")S.d.presu="ag6";else S.d.ads="min6";S.d.minAcept=(S.d.minAcept?S.d.minAcept+", ":"")+(g==="ag"?"agencia":"anuncios");S.i++;}
+    if(t.dataset.gate==="back"){S.d[g==="ag"?"presu":"ads"]="";}
+    paint();return;
+  }
   if(t.dataset.go){go(t.dataset.go);return;}
   if(t.classList.contains("chip")){
     const k=t.dataset.k,v=t.dataset.v,m=t.dataset.m==="1";
